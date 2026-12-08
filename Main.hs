@@ -16,7 +16,7 @@ printBoard board = do
     putStr(board !! 7 ++ " | ")
     putStrLn(board !! 8 ++ " | ")
 
--- Players' turns
+-- players turns
 takeTurn :: String -> [String] -> IO [String]
 takeTurn player b = do
     putStrLn (player ++ "'s turn")
@@ -38,7 +38,7 @@ takeTurn player b = do
             putStrLn "Invalid input! Enter a number between 1 and 9."
             takeTurn player b
 
--- Check winner
+-- who is the winner
 checkWinner :: [String] -> Bool
 checkWinner b =
     any (\(a, c, d) -> b !! a == b !! c && b !! c == b !! d && b !! a /= "-")
@@ -46,11 +46,11 @@ checkWinner b =
      (0,3,6), (1,4,7), (2,5,8),
      (0,4,8), (2,4,6)]
 
--- Check draw
+-- draw?
 checkDraw :: [String] -> Bool
 checkDraw b = all (/= "-") b
 
--- Main game loop
+-- main game loop
 gameLoop :: [String] -> String -> IO ()
 gameLoop b player = do
     newBoard <- takeTurn player b
@@ -66,7 +66,7 @@ gameLoop b player = do
              then gameLoop newBoard "O"
              else gameLoop newBoard "X"
 
--- Main function
+-- main function
 main :: IO ()
 main = do
     printBoard board
